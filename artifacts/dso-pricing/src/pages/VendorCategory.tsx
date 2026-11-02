@@ -136,8 +136,9 @@ function stripHtml(html: string): string {
 
 function VendorCard({ vendor, categoryLabel }: { vendor: PublicVendor; categoryLabel: string }) {
   return (
-    <div
-      className="group flex flex-col rounded-2xl overflow-hidden border border-white/8 transition-all duration-200 hover:border-white/25 hover:scale-[1.02]"
+    <a
+      href={`https://app.dsopricing.com/directory/${encodeURIComponent(vendor.id)}`}
+      className="group flex flex-col rounded-2xl overflow-hidden border border-white/8 transition-all duration-200 hover:border-white/25 hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
       style={{ backgroundColor: "#161616" }}
       data-testid={`card-vendor-${vendor.id}`}
     >
@@ -174,6 +175,6 @@ function VendorCard({ vendor, categoryLabel }: { vendor: PublicVendor; categoryL
           </p>
         )}
       </div>
-    </div>
+    </a>
   );
 }
