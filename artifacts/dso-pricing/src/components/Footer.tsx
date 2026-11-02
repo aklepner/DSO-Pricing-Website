@@ -76,6 +76,7 @@ export default function Footer() {
                 { href: "/pricing", label: "Pricing" },
                 { href: "https://uniodental.com/gpo/dso_pricing/diagnostic", label: "Savings Calculator" },
                 { href: "/contact", label: "Contact" },
+                { href: "https://dsopricing.firstpromoter.com/", label: "Affiliates" },
               ].map((link) => (
                 <li key={link.href}>
                   {link.href.startsWith("https://") ? (
