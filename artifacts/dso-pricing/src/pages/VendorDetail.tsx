@@ -1,6 +1,6 @@
 import { createElement, Fragment, ReactNode, useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "wouter";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Category } from "@/lib/supabase";
@@ -71,9 +71,7 @@ function renderNode(node: Node, key: string): ReactNode {
   if (!ALLOWED.has(tag)) return createElement(Fragment, { key }, ...children);
   if (tag === "br" || tag === "hr") return createElement(tag, { key });
   if (tag === "a") {
-    const href = safeUrl(el.getAttribute("href"));
-    if (!href) return createElement(Fragment, { key }, ...children);
-    return createElement("a", { key, href, target: "_blank", rel: "noopener noreferrer nofollow" }, ...children);
+    return createElement(Fragment, { key }, ...children);
   }
   return createElement(tag, { key }, ...children);
 }
@@ -156,7 +154,6 @@ export default function VendorDetail() {
   const categoryNames = (vendor?.categoryIds || [])
     .map((id) => categories.find((c) => c.id === id)?.name)
     .filter(Boolean) as string[];
-  const website = safeUrl(vendor?.website);
   const ytId = youtubeId(vendor?.youtubeLink);
   const membersOnly = !!vendor?.hide_offer_when_logged_out;
   const offerText = !membersOnly
@@ -266,17 +263,6 @@ export default function VendorDetail() {
                     >
                       Start Saving
                     </a>
-                    {website && (
-                      <a
-                        href={website}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-6 py-3 rounded-lg font-black uppercase text-sm text-white border border-white/20 hover:border-white/50 transition-colors"
-                        data-testid="link-learn-more"
-                      >
-                        Learn More
-                      </a>
-                    )}
                   </div>
                 </div>
                 <div className="w-full md:w-60 h-32 shrink-0 rounded-xl flex items-center justify-center p-5" style={{ backgroundColor: "#ffffff" }}>
@@ -291,7 +277,7 @@ export default function VendorDetail() {
               {/* RED OFFER BAND */}
               <section className="px-6 sm:px-10 py-10 grid md:grid-cols-2 gap-10 items-center" style={{ backgroundColor: RED }}>
                 <OfferCard offerText={offerText} membersOnly={membersOnly} onRed />
-                <CtaBlock orderUrl={orderUrl} website={website} membersOnly={membersOnly} hasOffer={!!offerText} onRed />
+                <CtaBlock orderUrl={orderUrl} membersOnly={membersOnly} hasOffer={!!offerText} onRed />
               </section>
 
               {/* VIDEO + DESCRIPTION */}
@@ -320,7 +306,7 @@ export default function VendorDetail() {
 
               {/* BOTTOM CTA */}
               <section className="px-6 sm:px-10 py-10 grid md:grid-cols-2 gap-10 items-center border-t-2" style={{ borderColor: RED, backgroundColor: "#141414" }}>
-                <CtaBlock orderUrl={orderUrl} website={website} membersOnly={membersOnly} hasOffer={!!offerText} />
+                <CtaBlock orderUrl={orderUrl} membersOnly={membersOnly} hasOffer={!!offerText} />
                 <OfferCard offerText={offerText} membersOnly={membersOnly} />
               </section>
             </article>
@@ -351,7 +337,7 @@ function OfferCard({ offerText, membersOnly, onRed }: { offerText: string | null
   );
 }
 
-function CtaBlock({ orderUrl, website, membersOnly, hasOffer, onRed }: { orderUrl: string; website: string | null; membersOnly: boolean; hasOffer: boolean; onRed?: boolean }) {
+function CtaBlock({ orderUrl, membersOnly, hasOffer, onRed }: { orderUrl: string; membersOnly: boolean; hasOffer: boolean; onRed?: boolean }) {
   return (
     <div>
       <h2 className="text-white text-2xl font-black mb-3" style={{ fontFamily: "'Outfit', sans-serif" }}>Ready to get started?</h2>
@@ -368,16 +354,6 @@ function CtaBlock({ orderUrl, website, membersOnly, hasOffer, onRed }: { orderUr
       >
         Start Saving
       </a>
-      {website && (
-        <a
-          href={website}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`mt-4 flex items-center gap-1 text-sm ${onRed ? "text-white" : "text-white/55 hover:text-white"}`}
-        >
-          Visit Website <ArrowRight className="w-3.5 h-3.5" />
-        </a>
-      )}
     </div>
   );
 }

@@ -9,7 +9,7 @@ Public vendor queries must request only permitted, necessary columns, not every 
 
 **How to apply:** When changing vendor queries, inspect current column grants and row policies through Supabase, and keep public cards separate from member-only offer data.
 
-Vendor cards should open individual vendor pages within this marketing website, not the member portal. Those pages should use the supplied screenshot layout, omit “Book Now,” and offer “Start Saving” to the order page.
+Vendor cards should open individual vendor pages within this marketing website, not the member portal. Those pages should use the supplied screenshot layout and offer “Start Saving” to the order page as the only vendor action. Omit “Book Now,” “Visit Website,” “Learn More,” and clickable vendor-description links.
 
 **Why:** The user corrected the earlier member-portal linking direction and explicitly requested local vendor pages.
 
