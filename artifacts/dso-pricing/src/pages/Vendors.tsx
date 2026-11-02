@@ -72,10 +72,10 @@ export default function Vendors() {
           {error && <p className="text-center text-white/50 py-20">{error}</p>}
           {!loading && !error && (
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+              <AllVendorsCard />
               {categories.map((cat) => (
                 <CategoryCard key={cat.id} category={cat} />
               ))}
-              <AllVendorsCard />
             </div>
           )}
         </div>
