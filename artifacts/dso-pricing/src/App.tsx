@@ -14,6 +14,7 @@ import ThankYou from "@/pages/ThankYou";
 import Mentors from "@/pages/Mentors";
 import Vendors from "@/pages/Vendors";
 import VendorCategory from "@/pages/VendorCategory";
+import VendorDetail from "@/pages/VendorDetail";
 import OnboardingCall from "@/pages/OnboardingCall";
 import BookingConfirmed from "@/pages/BookingConfirmed";
 import OnboardingCallConfirmed from "@/pages/OnboardingCallConfirmed";
@@ -44,6 +45,7 @@ function Router() {
         <Route path="/built-different/mentors" component={Mentors} />
         <Route path="/built-different/vendors" component={Vendors} />
         <Route path="/built-different/vendors/:categoryId" component={VendorCategory} />
+        <Route path="/vendors/:vendorId" component={VendorDetail} />
         <Route path="/pricing" component={Pricing} />
         <Route path="/contact" component={Contact} />
         <Route path="/calculator" component={Calculator} />

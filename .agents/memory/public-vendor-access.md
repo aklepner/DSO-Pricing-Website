@@ -8,3 +8,9 @@ Public vendor queries must request only permitted, necessary columns, not every 
 **Why:** The connected Supabase database uses column-level anonymous grants and a visibility policy to keep some vendor data private. A wildcard request fails even when the public fields are readable. Do not solve this by granting public access to the whole table.
 
 **How to apply:** When changing vendor queries, inspect current column grants and row policies through Supabase, and keep public cards separate from member-only offer data.
+
+Vendor cards should open individual vendor pages within this marketing website, not the member portal. Those pages should use the supplied screenshot layout, omit “Book Now,” and offer “Start Saving” to the order page.
+
+**Why:** The user corrected the earlier member-portal linking direction and explicitly requested local vendor pages.
+
+**How to apply:** Keep future vendor-detail changes within the marketing site and preserve membership CTAs without exposing restricted vendor information.
