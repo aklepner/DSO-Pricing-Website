@@ -14,3 +14,9 @@ Vendor cards should open individual vendor pages within this marketing website, 
 **Why:** The user corrected the earlier member-portal linking direction and explicitly requested local vendor pages.
 
 **How to apply:** Keep future vendor-detail changes within the marketing site and preserve membership CTAs without exposing restricted vendor information.
+
+The regular Vendors page must remain the category grid, with All Vendors first. Search and category filters belong only on the All Vendors page.
+
+**Why:** The user explicitly corrected the directory replacement; they wanted filtering on All Vendors only.
+
+**How to apply:** Do not replace category navigation with the searchable directory or add its filters to individual category pages.

@@ -50,7 +50,7 @@ export default function VendorCategory() {
 
       <section className="flex-1 px-6 pb-20" style={{ backgroundColor: NAVY }}>
         <div className="max-w-7xl mx-auto pt-10">
-          <VendorDirectory initialCategoryId={isAll ? "all" : categoryId} onCategoriesLoaded={handleCategories} />
+          <VendorDirectory key={categoryId} showFilters={isAll} initialCategoryId={isAll ? "all" : categoryId} onCategoriesLoaded={handleCategories} />
         </div>
       </section>
 

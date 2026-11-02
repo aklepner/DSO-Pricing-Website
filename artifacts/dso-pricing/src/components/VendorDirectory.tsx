@@ -23,9 +23,11 @@ function stripHtml(html: string): string {
 
 export default function VendorDirectory({
   initialCategoryId = "all",
+  showFilters = true,
   onCategoriesLoaded,
 }: {
   initialCategoryId?: string;
+  showFilters?: boolean;
   onCategoriesLoaded?: (categories: Category[]) => void;
 }) {
   const [vendors, setVendors] = useState<PublicVendor[]>([]);
@@ -100,7 +102,7 @@ export default function VendorDirectory({
 
   return (
     <div>
-      <div className="flex flex-col md:flex-row gap-4 mb-10" role="search">
+      {showFilters && <div className="flex flex-col md:flex-row gap-4 mb-10" role="search">
         <div className="relative flex-1">
           <label htmlFor="vendor-search" className="sr-only">Search vendors</label>
           <Search
@@ -139,7 +141,7 @@ export default function VendorDirectory({
             ))}
           </select>
         </div>
-      </div>
+      </div>}
 
       {loading && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" aria-busy="true" aria-label="Loading vendors">
