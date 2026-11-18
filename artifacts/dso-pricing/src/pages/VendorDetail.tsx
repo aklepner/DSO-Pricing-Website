@@ -76,12 +76,12 @@ function renderNode(node: Node, key: string): ReactNode {
   return createElement(tag, { key }, ...children);
 }
 
-function SafeHtml({ html }: { html: string }) {
+function SafeHtml({ html, className = "vendor-prose" }: { html: string; className?: string }) {
   const nodes = useMemo(() => {
     const doc = new DOMParser().parseFromString(html, "text/html");
     return Array.from(doc.body.childNodes).map((n, i) => renderNode(n, String(i)));
   }, [html]);
-  return <div className="vendor-prose">{nodes}</div>;
+  return <div className={className}>{nodes}</div>;
 }
 
 function plain(html: string): string {
@@ -324,9 +324,14 @@ function OfferCard({ offerText, membersOnly, onRed }: { offerText: string | null
     <div className="text-center">
       <p className="text-xs font-black uppercase tracking-[0.18em] mb-4" style={{ color: onRed ? "#fff" : RED }}>Exclusive DSO Pricing</p>
       <div className="rounded-2xl p-7 text-left shadow-lg max-w-sm mx-auto" style={{ backgroundColor: "#ffffff" }}>
-        <p className="text-lg font-black" style={{ color: onRed ? RED : "#0F0F0F", fontFamily: "'Outfit', sans-serif" }}>
-          {offerText || (membersOnly ? "Member pricing available after you join" : "Member pricing available")}
-        </p>
+        <div className="text-lg font-black break-words" style={{ color: onRed ? RED : "#0F0F0F", fontFamily: "'Outfit', sans-serif" }}>
+          {offerText ? (
+            <SafeHtml
+              html={offerText}
+              className="leading-relaxed [&_p+p]:mt-3 [&_ul]:list-disc [&_ol]:list-decimal [&_ul]:pl-5 [&_ol]:pl-5 [&_li]:mt-2 [&_h1]:mt-3 [&_h2]:mt-3 [&_h3]:mt-3"
+            />
+          ) : (membersOnly ? "Member pricing available after you join" : "Member pricing available")}
+        </div>
         <div className="my-4 h-px bg-black/10" />
         <p className="text-sm text-center text-black/60">
           <span className="font-black" style={{ color: onRed ? RED : "#0F0F0F" }}>Partner Pricing</span>
